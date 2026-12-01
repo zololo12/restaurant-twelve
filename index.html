@@ -884,6 +884,11 @@ function fitCard(){
   wrap.style.height=(1123*s)+'px';
 }
 window.addEventListener('resize',fitCard);
+// Direct links, e.g. restauranttwelve.com/#menu opens the Menu page
+window.addEventListener('load',()=>{
+  const p=location.hash.slice(1);
+  if(p&&document.getElementById('page-'+p)) showPage(p);
+});
 function updateNav(name){
   const nav=document.getElementById('nav');
   const logo=document.getElementById('nav-logo');
